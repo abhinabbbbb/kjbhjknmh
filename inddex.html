@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Love!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;600;900&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://w.soundcloud.com/player/api.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fireworks-js@2.10.7/dist/index.umd.js"></script>
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #fce3e8, #eeb7c2, #cdb4db);
+            background-size: 400% 400%;
+            overflow-x: hidden;
+            animation: gradient-shift 20s infinite alternate;
+            position: relative;
+            cursor: default;
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        h1, h2, h3 {
+            font-family: 'Great Vibes', cursive;
+        }
+        
+        .romantic-text {
+            font-family: 'Caveat', cursive;
+            font-size: 1.75rem;
+            line-height: 1.6;
+            min-height: 100px;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            color: rgba(255, 105, 180, 0.6);
+            animation: float 15s infinite linear;
+            z-index: 0;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(1); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+        
+        .card {
+             background: rgba(255, 255, 255, 0.9);
+             backdrop-filter: blur(10px);
+             border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .card-with-border {
+            position: relative;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 2rem;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        .card-with-border::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, #ff69b4, #ffdde1, #ff69b4, #ee9ca7, #ffdde1, #cdb4db);
+            background-size: 400% 400%;
+            animation: rotating-border 10s ease-in-out infinite;
+            z-index: -1;
+            border-radius: 2rem;
+        }
+        @keyframes rotating-border {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes pop-in {
+            0% { opacity: 0; transform: translateY(40px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        .fade-in-element { opacity: 0; }
+        .content-section.visible .fade-in-element { animation: pop-in 0.8s forwards ease-out; }
+        
+        @keyframes text-sparkle {
+            0%, 100% { text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #ff7a9d, 0 0 20px #ff7a9d; }
+            50% { text-shadow: 0 0 10px #fff, 0 0 15px #ff7a9d, 0 0 20px #ff7a9d, 0 0 25px #ff7a9d; }
+        }
+        .sparkle-text { animation: text-sparkle 2.5s infinite; }
+        
+        @keyframes glowing {
+            0%, 100% { text-shadow: 0 0 5px #fff, 0 0 10px #ff69b4; }
+            50% { text-shadow: 0 0 10px #fff, 0 0 20px #ff69b4; }
+        }
+        .glowing-text { animation: glowing 3s infinite alternate; }
+
+        .image-frame {
+            position: relative;
+            display: inline-block;
+            border-radius: 1rem;
+            transition: transform 0.3s ease-in-out;
+            margin-top: 1.5rem;
+        }
+        .image-frame::after {
+            content: '';
+            position: absolute;
+            top: -10px; left: -10px; right: -10px; bottom: -10px;
+            border-radius: 1.5rem;
+            background: linear-gradient(45deg, #f472b6, #fce7f3, #f9a8d4, #f472b6);
+            background-size: 400% 400%;
+            animation: romantic-glow 8s ease-in-out infinite;
+            z-index: -1;
+            filter: blur(20px);
+            opacity: 0.9;
+        }
+        @keyframes romantic-glow {
+            0%, 100% { background-position: 0% 50%; opacity: 0.8; }
+            50% { background-position: 100% 50%; opacity: 1; }
+        }
+        .image-frame img {
+            display: block;
+            width: 100%;
+            border-radius: 1rem;
+            transition: transform 0.3s ease-in-out;
+        }
+        .image-frame:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .welcome-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #fce3e8, #eeb7c2);
+            display: flex; align-items: center; justify-content: center;
+            z-index: 1000; transition: opacity 0.8s ease-out;
+            padding: 1rem;
+        }
+        .welcome-overlay.hidden { opacity: 0; pointer-events: none; }
+        
+        .candle-flame {
+            width: 10px; height: 15px;
+            background: radial-gradient(circle, #ffeb3b 0%, #ff9800 70%, transparent 100%);
+            border-radius: 50%; animation: flicker 0.2s infinite alternate; margin: 0 auto;
+            transition: opacity 0.3s ease-out;
+        }
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(0deg); opacity: 1; }
+            100% { transform: scale(1.1) rotate(5deg); opacity: 0.85; }
+        }
+        
+        .hero-heading-3d {
+            color: #ff005e;
+            text-shadow: 
+                1px 1px 0px rgba(193, 18, 31, 0.5),
+                2px 2px 0px rgba(193, 18, 31, 0.5),
+                3px 3px 0px rgba(164, 22, 35, 0.5),
+                4px 4px 0px rgba(164, 22, 35, 0.5),
+                5px 5px 10px rgba(0,0,0,0.4);
+            transition: all 0.2s ease-in-out;
+            cursor: pointer;
+            animation: pulsating-glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulsating-glow {
+            from { filter: drop-shadow(0 0 10px #ff5e9d); }
+            to { filter: drop-shadow(0 0 25px #ff005e); }
+        }
+
+        .hero-heading .char {
+            display: inline-block;
+            opacity: 0;
+            transform-style: preserve-3d;
+            perspective: 500px;
+            animation: unwrap-flip 1.5s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        }
+
+        @keyframes unwrap-flip {
+            0% { opacity: 0; transform: rotateY(-90deg) scale(0.8); }
+            50% { opacity: 1; transform: rotateY(20deg) scale(1.1); }
+            100% { opacity: 1; transform: rotateY(0deg) scale(1); }
+        }
+
+        .soundcloud-player-iframe {
+            width: 100%; max-width: 500px; height: 166px;
+            border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        #floating-lyrics-container {
+            position: sticky; top: 25vh; z-index: 50; margin: 0 auto 1.5rem auto; padding: 0 1rem;
+            width: 100%; text-align: center; opacity: 0; transform: translateY(20px);
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out; pointer-events: none;
+        }
+        #floating-lyrics-container.visible { opacity: 1; transform: translateY(0); }
+        
+        #current-lyric {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            line-height: 1.4;
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7), 0 0 5px #ff69b4, 0 0 10px #ff69b4;
+        }
+        .lyric-word { display: inline-block; position: relative; margin: 0 0.2em; }
+        .lyric-word .text-char { display: inline-block; opacity: 0; }
+        .lyric-word .star-flash { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 1em; opacity: 0; }
+
+        .parallax-container { perspective: 1000px; }
+        .parallax-image { transition: transform 0.5s ease-out; }
+
+        #ring-overlay { transition: opacity 0.5s ease-in-out; }
+
+        @keyframes ring-message-glow {
+            0%, 100% { text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #ff69b4; }
+            50% { text-shadow: 0 0 20px #fff, 0 0 30px #ff69b4, 0 0 40px #ff69b4; }
+        }
+        #ring-message { animation: ring-message-glow 2s ease-in-out infinite; }
+
+        #current-lyric.gradient-text {
+            color: #800080;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.7), 0 0 12px rgba(255, 105, 180, 0.6);
+        }
+
+        .timeline-container { max-width: 4xl; margin: auto; position: relative; padding: 2rem 0; }
+        .timeline-line { position: absolute; left: 20px; top: 0; bottom: 0; width: 4px; background-color: rgba(255, 255, 255, 0.5); border-radius: 2px; transform: translateX(-50%); }
+        .timeline-item { position: relative; width: 100%; left: 0; padding-left: 4rem; text-align: left; padding-right: 1rem; opacity: 0; transform: translateY(50px); transition: all 0.6s ease-out; }
+        .timeline-item::after { content: ''; position: absolute; width: 20px; height: 20px; background-color: white; border: 4px solid #ff69b4; border-radius: 50%; top: 1.5rem; z-index: 1; left: 10px; }
+        .timeline-content { padding: 1.5rem; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border-radius: 1rem; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        #timeline-section.visible .timeline-item { opacity: 1; transform: translateX(0px); }
+        
+        #cursor-trail-canvas {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 9999; pointer-events: none;
+        }
+
+        .cake-layer {
+            position: absolute; left: 0; width: 100%;
+            border-radius: 0 0 1rem 1rem;
+            box-shadow: inset 0 -4px 8px rgba(0,0,0,0.1);
+            border-style: solid; border-width: 0 4px 4px 4px;
+        }
+        .bottom-layer {
+            top: 50%; height: 40px;
+            background: linear-gradient(to bottom, #fbcfe8, #f9a8d4);
+            border-color: #f472b6;
+        }
+        .middle-layer {
+            top: calc(50% - 40px); height: 40px;
+            background: linear-gradient(to bottom, #fef3c7, #fde68a);
+            border-color: #fcd34d;
+        }
+        .top-layer {
+            top: calc(50% - 80px); height: 40px;
+            background: linear-gradient(to bottom, #fbcfe8, #f9a8d4);
+            border-color: #f472b6;
+        }
+        .icing-top {
+            position: absolute;
+            top: calc(50% - 100px); left: 0;
+            width: 100%; height: 20px;
+            background: linear-gradient(to bottom, #fff, #fce7f3);
+            border-radius: 50% / 100% 100% 0 0;
+            border-top: 4px solid #fbcfe8;
+        }
+        .drip {
+            position: absolute;
+            top: 15px;
+            background: linear-gradient(to bottom, #fce7f3, #fbcfe8);
+            border-radius: 0 0 50% 50%;
+            transform-origin: top center;
+            animation: drip-down 2s ease-in-out infinite alternate;
+        }
+        @keyframes drip-down {
+            from { transform: scaleY(1); }
+            to { transform: scaleY(1.1); }
+        }
+        .plate {
+            position: absolute;
+            bottom: 0; left: -10%;
+            width: 120%; height: 16px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .candle {
+            position: absolute;
+            width: 10px; height: 40px;
+            background: linear-gradient(to right, #a7f3d0, #6ee7b7);
+            border-radius: 5px 5px 0 0;
+            transform: translateX(-50%);
+        }
+        .main-candle {
+            height: 50px;
+            background: linear-gradient(to right, #f9a8d4, #f472b6);
+        }
+
+        .drawing-heart-svg {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 100px;
+            z-index: 20;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        .drawing-heart-path {
+            stroke: #ff005e;
+            stroke-width: 2;
+            fill: transparent;
+        }
+
+        #timeline-star {
+            position: absolute;
+            top: 0;
+            left: 18px;
+            font-size: 1.5rem;
+            color: #fde68a;
+            text-shadow: 0 0 10px #fcd34d;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        #holding-hands-svg {
+            width: 150px;
+            height: 100px;
+            margin: -1rem auto 1rem;
+        }
+        #holding-hands-svg path {
+            stroke: white;
+            stroke-width: 2;
+            fill: transparent;
+        }
+
+        /* --- New Decorative Overlay Styles --- */
+        .decorative-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: calc(100% + 25px);
+            height: calc(100% + 25px);
+            z-index: 2;
+            pointer-events: none;
+            overflow: visible;
+        }
+        .frame-path {
+            fill: none;
+            stroke: url(#frame-gradient);
+            stroke-width: 2;
+            filter: drop-shadow(0 0 4px #ff69b4) drop-shadow(0 0 8px #ff69b4);
+        }
+        .emoji-sparkle {
+            opacity: 0;
+            font-size: 16px;
+            transform-origin: center center;
+            filter: drop-shadow(0 0 3px #ffffff);
+        }
+        /* --- End New Styles --- */
+
+        /* --- New Emoji Animation --- */
+        @keyframes sparkle-effect {
+            0%, 100% {
+                transform: scale(1) rotate(-5deg);
+                filter: drop-shadow(0 0 3px #ffffff) drop-shadow(0 0 5px #ff69b4);
+            }
+            50% {
+                transform: scale(1.3) rotate(5deg);
+                filter: drop-shadow(0 0 8px #ffffff) drop-shadow(0 0 15px #ff69b4);
+            }
+        }
+
+        .emoji-sparkle.animated {
+            animation: sparkle-effect 2.5s ease-in-out infinite;
+        }
+        /* --- End Emoji Animation --- */
+
+        @media (min-width: 768px) {
+            .timeline-line { left: 50%; }
+            #timeline-star { left: 50%; }
+            .timeline-item { width: 50%; padding: 1rem 2.5rem; }
+            .timeline-item:nth-child(odd) { padding-right: 4rem; text-align: right; }
+            .timeline-item:nth-child(even) { left: 50%; padding-left: 4rem; text-align: left; }
+            .timeline-item:nth-child(odd)::after { right: -10px; left: auto; }
+            .timeline-item:nth-child(even)::after { left: -10px; }
+            .timeline-item:nth-child(odd) { transform: translateX(-50px); }
+            .timeline-item:nth-child(even) { transform: translateX(50px); }
+            #timeline-section.visible .timeline-item:nth-child(odd) { transform: translateX(0); }
+            #timeline-section.visible .timeline-item:nth-child(even) { transform: translateX(0); }
+            #current-lyric { font-size: 2.5rem; line-height: 1.3; }
+        }
+
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <canvas id="cursor-trail-canvas"></canvas>
+
+    <div id="welcome-overlay" class="welcome-overlay">
+        <div class="text-center">
+            <h2 class="text-5xl font-bold text-white mb-4 drop-shadow-lg">Play Song to Begin</h2>
+            <iframe id="soundcloud-player" class="soundcloud-player-iframe" scrolling="no" frameborder="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/2153602530&color=%23ff69b4&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false" onerror="this.src='https://placehold.co/600x166/fce3e8/333?text=SoundCloud+Player+Error'"></iframe>
+        </div>
+    </div>
+    
+    <div id="hearts-container" class="fixed top-0 left-0 w-full h-full pointer-events-none"></div>
+
+    <div id="main-content" class="relative z-10 container mx-auto px-4 sm:px-6 py-8 hidden">
+        
+        <header class="min-h-screen flex flex-col items-center justify-center text-center text-white content-section">
+            <div class="card-with-border p-6 sm:p-8 md:p-10 rounded-2xl shadow-2xl">
+                <h1 id="hero-heading" class="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-bold hero-heading-3d hero-heading">Happy Birthday!</h1>
+                <p class="mt-4 text-base sm:text-xl md:text-2xl text-gray-700 fade-in-element">To my favourite person in the world...</p>
+                <p class="mt-8 text-lg animate-pulse fade-in-element">Scroll down to unwrap your message</p>
+            </div>
+        </header>
+
+        <div id="floating-lyrics-container">
+            <p id="current-lyric"></p>
+        </div>
+
+        <section id="soulmate-section" class="content-section my-16 md:my-24 flex justify-center parallax-container">
+            <div class="card rounded-2xl shadow-xl p-6 sm:p-8 max-w-2xl text-center relative">
+                 <svg class="drawing-heart-svg" viewBox="0 0 512 512"><path class="drawing-heart-path" d="M352.92,80C288,80,256,144,256,144S224,80,159.08,80,83.08,83.08,83.08,159.08c0,76,96,152,172.92,228.92,76.92-76.92,172.92-152.92,172.92-228.92C428.92,83.08,417.84,80,352.92,80Z"/></svg>
+                <h2 class="text-5xl sm:text-6xl md:text-7xl font-bold text-pink-500 mb-4 fade-in-element sparkle-text">My Soulmate</h2>
+                <div class="relative">
+                    <div class="image-frame parallax-image">
+                        <svg class="decorative-overlay" viewBox="0 0 300 225" preserveAspectRatio="none">
+                            <defs>
+                                <linearGradient id="frame-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#f472b6" />
+                                    <stop offset="100%" stop-color="#cdb4db" />
+                                </linearGradient>
+                            </defs>
+                            <path class="frame-path" d="M 20,1 H 280 A 19,19 0 0 1 299,20 V 205 A 19,19 0 0 1 280,224 H 20 A 19,19 0 0 1 1,205 V 20 A 19,19 0 0 1 20,1 Z" vector-effect="non-scaling-stroke"/>
+                            <text class="emoji-sparkle" x="30" y="35">🌸</text><text class="emoji-sparkle" x="270" y="45">✨</text><text class="emoji-sparkle" x="265" y="200">💕</text><text class="emoji-sparkle" x="40" y="205">🦋</text><text class="emoji-sparkle" x="150" y="25">✨</text>
+                        </svg>
+                        <img src="https://i.postimg.cc/QthKbwtN/529334275-695857513476418-1126552635426847650-n.jpg" alt="A beautiful photo of you" class="rounded-lg shadow-lg w-full h-auto object-cover" onerror="this.src='https://placehold.co/600x400/fce3e8/333?text=Image+Not+Found'">
+                    </div>
+                </div>
+                <p class="romantic-text mt-6" data-text="Happy birthday to my favourite person in the world who's the most beautiful soul, the strongest girl i ever known, my lovely girl..."></p>
+            </div>
+        </section>
+        
+        <section class="content-section my-16 md:my-24 flex justify-center parallax-container">
+            <div class="card rounded-2xl shadow-xl p-6 sm:p-8 max-w-2xl text-center">
+                <h2 class="text-5xl sm:text-6xl md:text-7xl font-bold text-pink-500 mb-4 fade-in-element sparkle-text">Tumhari Khushi</h2>
+                <div class="relative">
+                    <div class="image-frame parallax-image">
+                        <svg class="decorative-overlay" viewBox="0 0 300 225" preserveAspectRatio="none">
+                            <use href="#frame-gradient"></use>
+                            <path class="frame-path" d="M 20,1 H 280 A 19,19 0 0 1 299,20 V 205 A 19,19 0 0 1 280,224 H 20 A 19,19 0 0 1 1,205 V 20 A 19,19 0 0 1 20,1 Z" vector-effect="non-scaling-stroke"/>
+                            <text class="emoji-sparkle" x="30" y="35">🌸</text><text class="emoji-sparkle" x="270" y="45">✨</text><text class="emoji-sparkle" x="265" y="200">💕</text><text class="emoji-sparkle" x="40" y="205">🦋</text><text class="emoji-sparkle" x="150" y="25">✨</text>
+                        </svg>
+                        <img src="https://i.postimg.cc/448H68TZ/530084418-769963989305247-5678839327895072517-n-1.jpg" alt="A cherished moment of happiness" class="rounded-lg shadow-lg w-full h-auto object-cover" onerror="this.src='https://placehold.co/600x400/fce3e8/333?text=Image+Not+Found'">
+                    </div>
+                </div>
+                <p class="romantic-text mt-6" data-text="Tumhari muskurahat meri duniya ko roshan karti hai. Tumhare saath har pal ek khoobsurat kahani hai. Main bas yahi dua karta hoon ki tum hamesha khush raho, kyunki tumhari khushi mein hi meri khushi hai."></p>
+            </div>
+        </section>
+        
+        <section class="content-section my-16 md:my-24 flex justify-center parallax-container">
+            <div class="card rounded-2xl shadow-xl p-6 sm:p-8 max-w-2xl text-center">
+                <h2 class="text-5xl sm:text-6xl md:text-7xl font-bold text-pink-500 mb-4 fade-in-element sparkle-text">My Universe</h2>
+                 <div class="relative">
+                    <div class="image-frame parallax-image">
+                        <svg class="decorative-overlay" viewBox="0 0 300 225" preserveAspectRatio="none">
+                            <use href="#frame-gradient"></use>
+                            <path class="frame-path" d="M 20,1 H 280 A 19,19 0 0 1 299,20 V 205 A 19,19 0 0 1 280,224 H 20 A 19,19 0 0 1 1,205 V 20 A 19,19 0 0 1 20,1 Z" vector-effect="non-scaling-stroke"/>
+                            <text class="emoji-sparkle" x="30" y="35">🌸</text><text class="emoji-sparkle" x="270" y="45">✨</text><text class="emoji-sparkle" x="265" y="200">💕</text><text class="emoji-sparkle" x="40" y="205">🦋</text><text class="emoji-sparkle" x="150" y="25">✨</text>
+                        </svg>
+                        <img src="https://i.postimg.cc/HxXZgw5b/528056378-771947991886302-8605683557653560640-n.jpg" alt="A cherished moment" class="rounded-lg shadow-lg w-full h-auto object-cover" onerror="this.src='https://placehold.co/600x400/fce3e8/333?text=Image+Not+Found'">
+                    </div>
+                </div>
+                <p class="romantic-text mt-6" data-text="You are my everything, you are such a dream to me, you are 1 in a million, you are the star of my universe."></p>
+            </div>
+        </section>
+        
+        <section class="content-section my-16 md:my-24 flex justify-center parallax-container">
+            <div class="card rounded-2xl shadow-xl p-6 sm:p-8 max-w-2xl text-center">
+                <h2 class="text-5xl sm:text-6xl md:text-7xl font-bold text-pink-500 mb-4 fade-in-element sparkle-text">Hamari Chhoti Si Duniya</h2>
+                 <div class="relative">
+                    <div class="image-frame parallax-image">
+                        <svg class="decorative-overlay" viewBox="0 0 300 225" preserveAspectRatio="none">
+                            <use href="#frame-gradient"></use>
+                            <path class="frame-path" d="M 20,1 H 280 A 19,19 0 0 1 299,20 V 205 A 19,19 0 0 1 280,224 H 20 A 19,19 0 0 1 1,205 V 20 A 19,19 0 0 1 20,1 Z" vector-effect="non-scaling-stroke"/>
+                            <text class="emoji-sparkle" x="30" y="35">🌸</text><text class="emoji-sparkle" x="270" y="45">✨</text><text class="emoji-sparkle" x="265" y="200">💕</text><text class="emoji-sparkle" x="40" y="205">🦋</text><text class="emoji-sparkle" x="150" y="25">✨</text>
+                        </svg>
+                        <img src="https://i.postimg.cc/vZCtZ1Gh/528867468-1094990145479912-6008728417863029048-n.jpg" alt="A special memory" class="rounded-lg shadow-lg w-full h-auto object-cover" onerror="this.src='https://placehold.co/600x400/fce3e8/333?text=Image+Not+Found'">
+                    </div>
+                </div>
+                <p class="romantic-text mt-6" data-text="Mujhe hamari chhoti si duniya bahut pasand hai. Jismein sirf main, tum, aur hamari dher saari baatein hoti hain. Woh der raat tak jaagna, bina matlab ki baaton par hasna, ek doosre ko chidhana... yahi woh pal hain jo sabse khaas hain."></p>
+            </div>
+        </section>
+
+        <section class="content-section my-16 md:my-24 flex justify-center parallax-container">
+            <div class="card rounded-2xl shadow-xl p-6 sm:p-8 max-w-2xl text-center">
+                <h2 class="text-5xl sm:text-6xl md:text-7xl font-bold text-pink-500 mb-4 fade-in-element sparkle-text">Kal Ka Vaada</h2>
+                 <div class="relative">
+                    <div class="image-frame parallax-image">
+                        <svg class="decorative-overlay" viewBox="0 0 300 225" preserveAspectRatio="none">
+                            <use href="#frame-gradient"></use>
+                            <path class="frame-path" d="M 20,1 H 280 A 19,19 0 0 1 299,20 V 205 A 19,19 0 0 1 280,224 H 20 A 19,19 0 0 1 1,205 V 20 A 19,19 0 0 1 20,1 Z" vector-effect="non-scaling-stroke"/>
+                            <text class="emoji-sparkle" x="30" y="35">🌸</text><text class="emoji-sparkle" x="270" y="45">✨</text><text class="emoji-sparkle" x="265" y="200">💕</text><text class="emoji-sparkle" x="40" y="205">🦋</text><text class="emoji-sparkle" x="150" y="25">✨</text>
+                        </svg>
+                        <img src="https://i.postimg.cc/nhKqp3wF/528075826-615554604658640-8336941647408441677-n.jpg" alt="Our Future Together" class="rounded-lg shadow-lg w-full h-auto object-cover" onerror="this.src='https://placehold.co/600x400/fce3e8/333?text=Image+Not+Found'">
+                    </div>
+                </div>
+                <p class="romantic-text mt-6" data-text="Yeh safar abhi shuru hua hai. Main vaada karta hoon ki har aane waale kal mein, main tumhare saath khada rahunga, chahe raaste mein kitni bhi mushkilein kyun na aayein. Har subah tumhare saath ho, bas yahi ek dua hai."></p>
+            </div>
+        </section>
+
+        <section id="timeline-section" class="content-section my-24 md:my-32">
+            <h2 class="text-5xl sm:text-6xl md:text-7xl font-bold text-white mb-12 text-center fade-in-element sparkle-text">Our Story So Far...</h2>
+            <div class="timeline-container">
+                <div id="timeline-star">✨</div>
+                <div class="timeline-line"></div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3 class="text-3xl sm:text-4xl font-bold text-pink-500">August 2023</h3>
+                        <p class="mt-2 text-gray-600 romantic-text" data-text="The month our beautiful story began. Who knew it would become this special?"></p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3 class="text-3xl sm:text-4xl font-bold text-pink-500">Our First Call</h3>
+                        <p class="mt-2 text-gray-600 romantic-text" data-text="Hearing your voice for the first time... it was music to my ears."></p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3 class="text-3xl sm:text-4xl font-bold text-pink-500">Late Night Talks</h3>
+                        <p class="mt-2 text-gray-600 romantic-text" data-text="Sharing dreams and secrets under the stars, those nights are my favorite memories."></p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3 class="text-3xl sm:text-4xl font-bold text-pink-500">Today & Forever</h3>
+                        <p class="mt-2 text-gray-600 romantic-text" data-text="Celebrating you today, and promising to be by your side, always and forever."></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="cake-section" class="content-section my-24 md:my-32 flex flex-col items-center text-center parallax-container">
+            <div class="card rounded-2xl shadow-xl p-6 sm:p-8 max-w-2xl">
+                <h2 class="text-5xl sm:text-6xl md:text-7xl font-bold text-pink-500 mb-2 fade-in-element sparkle-text">A Cake For You</h2>
+                <p class="text-base sm:text-lg mb-6 fade-in-element">A special cake for a special day. Make a wish!</p>
+                <div class="relative w-64 h-64 mx-auto fade-in-element" id="cake">
+                    <!-- Icing Drips -->
+                    <div class="absolute top-[calc(50%-100px)] left-0 w-full h-12 z-10">
+                        <div class="drip" style="left: 15%; height: 30px; width: 16px;"></div>
+                        <div class="drip" style="left: 35%; height: 40px; width: 20px; animation-delay: 0.2s;"></div>
+                        <div class="drip" style="left: 55%; height: 24px; width: 16px; animation-delay: 0.5s;"></div>
+                        <div class="drip" style="left: 75%; height: 44px; width: 20px; animation-delay: 0.3s;"></div>
+                    </div>
+                    <!-- Cake Layers -->
+                    <div class="cake-layer bottom-layer"></div>
+                    <div class="cake-layer middle-layer"></div>
+                    <div class="cake-layer top-layer"></div>
+                    <div class="icing-top"></div>
+                    <!-- Candles -->
+                    <div class="candle" style="left: 25%; top: calc(50% - 125px);"><div class="candle-flame"></div></div>
+                    <div class="candle" style="left: 40%; top: calc(50% - 130px);"><div class="candle-flame"></div></div>
+                    <div class="candle main-candle" style="left: 50%; top: calc(50% - 135px);"><div class="candle-flame"></div></div>
+                    <div class="candle" style="left: 60%; top: calc(50% - 130px);"><div class="candle-flame"></div></div>
+                    <div class="candle" style="left: 75%; top: calc(50% - 125px);"><div class="candle-flame"></div></div>
+                    <!-- Plate -->
+                    <div class="plate"></div>
+                </div>
+                <p id="wish-text" class="mt-4 text-xl text-pink-600 font-bold opacity-0 transition-opacity duration-1000">Happy 15th Birthday!</p>
+            </div>
+        </section>
+
+        <section id="proposal-section" class="content-section my-24 md:my-32 flex justify-center parallax-container">
+             <div class="card rounded-2xl shadow-2xl p-6 sm:p-8 max-w-2xl text-center">
+                <h2 class="text-5xl sm:text-6xl md:text-7xl font-bold text-pink-600 mb-6 fade-in-element sparkle-text">On your special day...</h2>
+                <div id="ring-container" class="relative w-48 h-48 mx-auto my-8">
+                            <svg viewBox="0 0 100 100">
+                                    <path d="M50 10 L70 30 L50 50 L30 30 Z" fill="#a2d2ff"/><path d="M50 10 L30 30 L40 30 Z" fill="#bde0fe"/><path d="M50 10 L70 30 L60 30 Z" fill="#bde0fe"/><path d="M30 30 L50 50 L40 30 Z" fill="#eaf4ff"/><path d="M70 30 L50 50 L60 30 Z" fill="#eaf4ff"/><path d="M20 50 A 30 30 0 1 0 80 50 A 25 25 0 1 1 20 50" fill="#e9ecef"/>
+                            </svg>
+                </div>
+                <div class="typewriter">
+                                <h3 id="proposal-text" class="text-5xl sm:text-6xl md:text-7xl font-bold text-pink-500 drop-shadow-md"></h3>
+                </div>
+                <p class="romantic-text mt-6" data-text="I want to say that I will love you forever. Will you be my valentine, my wife, my everything?"></p>
+                <div id="proposal-buttons" class="mt-8 flex justify-center gap-4 fade-in-element">
+                    <button id="yes-btn" class="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 sm:px-8 rounded-full shadow-lg transition-transform transform hover:scale-105">Yes</button>
+                    <button id="no-btn" class="bg-red-500 hover:bg-red-600 text-white font-bold py-3 px-6 sm:px-8 rounded-full shadow-lg transition-transform transform hover:scale-105">No</button>
+                </div>
+                <p id="proposal-response" class="text-2xl mt-6 text-pink-600 font-bold opacity-0 transition-all duration-1000"></p>
+                <button id="retry-btn" class="hidden mt-8 bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-8 rounded-full shadow-lg">Retry</button>
+            </div>
+        </section>
+        
+        <footer class="text-center py-12 text-white content-section parallax-container">
+            <svg id="holding-hands-svg" viewBox="0 0 200 100">
+                <path id="left-hand" d="M 60 100 L 60 40 C 60 20, 40 20, 40 40 L 40 70" />
+                <path id="right-hand" d="M 140 100 L 140 40 C 140 20, 160 20, 160 40 L 160 70" />
+            </svg>
+            <h3 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-pink-700/80 fade-in-element glowing-text">I love you always and forever.</h3>
+        </footer>
+    </div>
+
+    <div id="ring-overlay" class="fixed inset-0 bg-black/70 backdrop-blur-sm flex flex-col items-center justify-center z-[2000] hidden opacity-0">
+        <h2 id="ring-message" class="text-6xl font-bold text-white mb-8">A ring for you</h2>
+        <div id="ring-canvas-container" class="w-64 h-64 cursor-pointer"></div>
+        <p class="text-white/80 mt-8 text-lg animate-pulse">Click anywhere to close</p>
+    </div>
+    
+    <div id="effects-overlay" class="fixed inset-0 bg-black/70 z-[100] hidden transition-opacity duration-1000 opacity-0 pointer-events-none"></div>
+    <div id="fireworks-container" class="fixed inset-0 z-[101] pointer-events-none"></div>
+
+    <script>
+        window.addEventListener('load', () => {
+            const heartsContainer = document.getElementById('hearts-container');
+            const sections = document.querySelectorAll('.content-section');
+            const mainContent = document.getElementById('main-content');
+            const welcomeOverlay = document.getElementById('welcome-overlay');
+            const cakeSection = document.getElementById('cake-section');
+            const wishText = document.getElementById('wish-text');
+            const soundcloudPlayerIframe = document.getElementById('soundcloud-player');
+            const floatingLyricsContainer = document.getElementById('floating-lyrics-container');
+            const currentLyricElement = document.getElementById('current-lyric');
+            const proposalTextElement = document.getElementById('proposal-text');
+            const proposalButtons = document.getElementById('proposal-buttons');
+            const yesBtn = document.getElementById('yes-btn');
+            const noBtn = document.getElementById('no-btn');
+            const proposalResponse = document.getElementById('proposal-response');
+            const retryBtn = document.getElementById('retry-btn');
+            const ringOverlay = document.getElementById('ring-overlay');
+            const ringCanvasContainer = document.getElementById('ring-canvas-container');
+            const effectsOverlay = document.getElementById('effects-overlay');
+            const fireworksContainer = document.getElementById('fireworks-container');
+            const heroHeading = document.getElementById('hero-heading');
+            
+            const songLyricsWithTime = [ { text: "Your morning eyes, I could stare like watching stars", start: 19500, end: 26250 }, { text: "I could walk you by, and I'll tell without a thought", start: 26251, end: 33000 }, { text: "You'd be mine, would you mind if I took your hand tonight?", start: 33001, end: 39750 }, { text: "Know you're all that I want this life", start: 39751, end: 46500 }, { text: "I'll imagine we fell in love", start: 47500, end: 51350, isChorus: true }, { text: "I'll nap under moonlight skies with you", start: 51351, end: 55200, isChorus: true }, { text: "I think I'll picture us, you with the waves", start: 55201, end: 59050, isChorus: true }, { text: "The ocean's colors on your face", start: 59051, end: 62900, isChorus: true }, { text: "I'll leave my heart with your air", start: 62901, end: 66750, isChorus: true }, { text: "So let me fly with you", start: 66751, end: 70600, isChorus: true }, { text: "Will you be forever with me?", start: 70601, end: 74500, isChorus: true }, { text: "My love will always stay by you", start: 106500, end: 112300 }, { text: "I'll keep it safe, so don't you worry a thing", start: 112301, end: 118100 }, { text: "I'll tell you I love you more", start: 118101, end: 123900 }, { text: "It's stuck with you forever, so promise you won't let it go", start: 123901, end: 129700 }, { text: "I'll trust the universe will always bring me to you", start: 129701, end: 135500 }, { text: "I'll imagine we fell in love", start: 136500, end: 140000, isChorus: true }, { text: "I'll nap under moonlight skies with you", start: 140001, end: 143500, isChorus: true }, { text: "I think I'll picture us, you with the waves", start: 143501, end: 147000, isChorus: true }, { text: "The ocean's colors on your face", start: 147001, end: 150500, isChorus: true }, { text: "I'll leave my heart with your air", start: 150501, end: 154000, isChorus: true }, { text: "So let me fly with you", start: 154001, end: 157500, isChorus: true }, { text: "Will you be forever with me?", start: 157501, end: 161500, isChorus: true }, ];
+
+            const isMobile = window.innerWidth < 768;
+            const heartCount = isMobile ? 10 : 20;
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '♥';
+                heart.style.left = `${Math.random() * 100}vw`;
+                heart.style.animationDuration = `${Math.random() * 10 + 8}s`;
+                heart.style.animationDelay = `${Math.random() * 5}s`;
+                heartsContainer.appendChild(heart);
+            }
+
+            const initialObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); } });
+            }, { threshold: 0.1 }); 
+            sections.forEach(section => initialObserver.observe(section));
+
+            function animateHeroHeading() {
+                const text = heroHeading.textContent;
+                heroHeading.textContent = '';
+                text.split('').forEach((char, index) => {
+                    const span = document.createElement('span');
+                    span.textContent = char === ' ' ? '\u00A0' : char;
+                    span.classList.add('char');
+                    span.style.animationDelay = `${index * 0.07}s`;
+                    heroHeading.appendChild(span);
+                });
+            }
+
+            heroHeading.addEventListener('click', () => {
+                const rect = heroHeading.getBoundingClientRect();
+                const origin = {
+                    x: (rect.left + rect.width / 2) / window.innerWidth,
+                    y: (rect.top + rect.height / 2) / window.innerHeight
+                };
+                confetti({ particleCount: 150, spread: 90, origin: origin, colors: ['#ff69b4', '#ffdde1', '#cdb4db', '#ffffff'] });
+            });
+
+            const widget = SC.Widget(soundcloudPlayerIframe);
+            let currentAnimation;
+            function startExperience() {
+                welcomeOverlay.classList.add('hidden');
+                mainContent.classList.remove('hidden');
+                animateHeroHeading();
+            }
+
+            function animateLyric(text) {
+                if (currentAnimation) currentAnimation.pause();
+                let html = '';
+                text.split(' ').forEach(word => {
+                    let wrappedWord = '';
+                    for (const char of word) wrappedWord += `<span class="text-char">${char}</span>`;
+                    html += `<span class="lyric-word"><span class="star-flash">✦</span>${wrappedWord}</span> `;
+                });
+                currentLyricElement.innerHTML = html;
+
+                const isChorus = currentLyricElement.classList.contains('gradient-text');
+                const starColor = isChorus ? '#9333ea' : '#ffffff';
+                const starFlashes = currentLyricElement.querySelectorAll('.star-flash');
+                starFlashes.forEach(star => {
+                    star.style.color = starColor;
+                });
+
+                const animationStyles = [ { scale: [0.5, 1], opacity: [0, 1] }, { translateY: [-30, 0], opacity: [0, 1] }, { translateY: [30, 0], opacity: [0, 1] }, { translateX: [-30, 0], opacity: [0, 1] }, { translateX: [30, 0], opacity: [0, 1] }, { rotate: ['-15deg', '0deg'], opacity: [0, 1], scale: [0.8, 1] } ];
+                const randomStyle = animationStyles[Math.floor(Math.random() * animationStyles.length)];
+                const baseProperties = { targets: '.text-char', duration: 800, easing: "easeOutExpo", delay: anime.stagger(50) };
+                const animationProperties = { ...baseProperties, ...randomStyle };
+                
+                currentAnimation = anime.timeline({ loop: false })
+                    .add({
+                        targets: '.star-flash',
+                        scale: [0, 1],
+                        opacity: [
+                            { value: 1, duration: 100, easing: 'linear' },
+                            { value: 1, duration: 400 },
+                            { value: 0, duration: 200, easing: 'linear' }
+                        ],
+                        duration: 700,
+                        delay: anime.stagger(150)
+                    })
+                    .add(animationProperties, '-=700');
+            }
+
+            function hideLyric() {
+                if (currentAnimation) currentAnimation.pause();
+                currentAnimation = anime({ targets: '#current-lyric .lyric-word', opacity: 0, scale: 0.5, duration: 800, easing: "easeInExpo", delay: anime.stagger(50), complete: function() { floatingLyricsContainer.classList.remove('visible'); currentLyricElement.innerHTML = ''; } });
+            }
+
+            widget.bind(SC.Widget.Events.READY, () => {
+                widget.bind(SC.Widget.Events.PLAY, () => { startExperience(); }, { once: true });
+                let lastLyricText = "";
+                widget.bind(SC.Widget.Events.PLAY_PROGRESS, (data) => {
+                    const currentTime = data.currentPosition;
+                    const currentLyricData = songLyricsWithTime.find(line => currentTime >= line.start && currentTime <= line.end);
+                    if (currentLyricData) {
+                        if (lastLyricText !== currentLyricData.text) {
+                            currentLyricElement.classList.toggle('gradient-text', currentLyricData.isChorus);
+                            animateLyric(currentLyricData.text);
+                            lastLyricText = currentLyricData.text;
+                        }
+                        floatingLyricsContainer.classList.add('visible');
+                    } else if (lastLyricText !== "") {
+                        hideLyric();
+                        lastLyricText = "";
+                    }
+                });
+                const handleEnd = () => { if (floatingLyricsContainer.classList.contains('visible')) { hideLyric(); lastLyricText = ""; } };
+                widget.bind(SC.Widget.Events.FINISH, handleEnd);
+                widget.bind(SC.Widget.Events.PAUSE, handleEnd);
+            });
+
+            const proposalText = "Marry Me?";
+            let i = 0;
+            const typeWriter = () => { if (i < proposalText.length) { proposalTextElement.innerHTML += proposalText.charAt(i++); setTimeout(typeWriter, 150); } };
+            const proposalObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => { if (entry.isIntersecting) { if (proposalTextElement.innerHTML.length === 0) typeWriter(); proposalObserver.unobserve(entry.target); } });
+            }, { threshold: 0.6 });
+            proposalObserver.observe(document.getElementById('proposal-section'));
+
+            let ringSceneInitialized = false;
+            let ringGroup, sparkles;
+            function init3DRing() {
+                ringSceneInitialized = true;
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(75, ringCanvasContainer.clientWidth / ringCanvasContainer.clientHeight, 0.1, 1000);
+                const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+                renderer.setSize(ringCanvasContainer.clientWidth, ringCanvasContainer.clientHeight);
+                ringCanvasContainer.appendChild(renderer.domElement);
+                scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+                const keyLight = new THREE.DirectionalLight(new THREE.Color('hsl(30, 100%, 75%)'), 1.0);
+                keyLight.position.set(-100, 0, 100);
+                const fillLight = new THREE.DirectionalLight(new THREE.Color('hsl(240, 100%, 75%)'), 0.75);
+                fillLight.position.set(100, 0, 100);
+                const backLight = new THREE.DirectionalLight(0xffffff, 1.0);
+                backLight.position.set(100, 0, -100).normalize();
+                scene.add(keyLight, fillLight, backLight);
+                ringGroup = new THREE.Group();
+                scene.add(ringGroup);
+                const goldMaterial = new THREE.MeshStandardMaterial({ color: 0xFFD700, metalness: 0.9, roughness: 0.2 });
+                const diamondMaterial = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.1, roughness: 0.05, transmission: 1.0, ior: 2.417 });
+                ringGroup.add(new THREE.Mesh(new THREE.TorusGeometry(1, 0.08, 32, 100), goldMaterial));
+                const settingGroup = new THREE.Group();
+                settingGroup.position.y = 1;
+                settingGroup.add(new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.25, 0.15, 8), goldMaterial));
+                for(let i=0; i<4; i++) {
+                    const prong = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.03, 0.4, 8), goldMaterial);
+                    const angle = (i / 4) * Math.PI * 2 + Math.PI / 4;
+                    prong.position.set(Math.cos(angle) * 0.28, 0.15, Math.sin(angle) * 0.28);
+                    prong.rotation.z = 0.2;
+                    settingGroup.add(prong);
+                }
+                ringGroup.add(settingGroup);
+                const mainDiamond = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.2, 0.4), diamondMaterial);
+                mainDiamond.position.y = 1.25;
+                mainDiamond.rotation.y = Math.PI / 4;
+                ringGroup.add(mainDiamond);
+                const vertices = [];
+                for (let i = 0; i < 300; i++) { vertices.push((Math.random() - 0.5) * 5, (Math.random() - 0.5) * 5, (Math.random() - 0.5) * 5); }
+                const sparkleGeometry = new THREE.BufferGeometry();
+                sparkleGeometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+                sparkles = new THREE.Points(sparkleGeometry, new THREE.PointsMaterial({ color: 0xffffff, size: 0.05, transparent: true, opacity: 0 }));
+                scene.add(sparkles);
+                camera.position.set(0, 1, 3.5);
+                camera.lookAt(0, 0.5, 0);
+                const animate = () => { requestAnimationFrame(animate); if (ringGroup) ringGroup.rotation.y += 0.01; if (sparkles) sparkles.rotation.y += 0.005; renderer.render(scene, camera); };
+                animate();
+                window.addEventListener('resize', () => { camera.aspect = ringCanvasContainer.clientWidth / ringCanvasContainer.clientHeight; camera.updateProjectionMatrix(); renderer.setSize(ringCanvasContainer.clientWidth, ringCanvasContainer.clientHeight); });
+            }
+
+            function showRing() {
+                ringOverlay.classList.remove('hidden');
+                setTimeout(() => ringOverlay.classList.remove('opacity-0'), 10);
+                if (!ringSceneInitialized) init3DRing();
+                ringGroup.scale.set(0, 0, 0);
+                ringGroup.rotation.set(Math.PI / 4, 0, 0); 
+                sparkles.material.opacity = 0;
+                anime.timeline().add({ targets: ringGroup.scale, x: 1, y: 1, z: 1, duration: 1200, easing: 'easeOutElastic(1, .8)' }).add({ targets: ringGroup.rotation, x: -Math.PI / 8, duration: 1000, easing: 'easeInOutSine' }, '-=1200').add({ targets: sparkles.material, opacity: 1, duration: 800, easing: 'easeInQuad' }, '-=800').add({ targets: sparkles.material, opacity: 0, duration: 1000, easing: 'easeOutQuad' });
+            }
+
+            yesBtn.addEventListener('click', () => { showRing(); proposalButtons.style.display = 'none'; retryBtn.classList.add('hidden'); proposalResponse.textContent = 'Thank you! ❤️'; proposalResponse.style.opacity = '1'; });
+            noBtn.addEventListener('click', () => { proposalButtons.style.display = 'none'; retryBtn.classList.remove('hidden'); proposalResponse.textContent = 'Invalid response, madam ji 😉'; proposalResponse.style.opacity = '1'; });
+            retryBtn.addEventListener('click', () => { proposalResponse.textContent = ''; proposalResponse.style.opacity = '0'; proposalButtons.style.display = 'flex'; retryBtn.classList.add('hidden'); });
+            ringOverlay.addEventListener('click', () => { ringOverlay.classList.add('opacity-0'); setTimeout(() => { ringOverlay.classList.add('hidden'); }, 500); });
+            
+            const cakeObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const candleFlames = cakeSection.querySelectorAll('.candle-flame');
+                        candleFlames.forEach(flame => {
+                            flame.style.transition = 'opacity 0.3s ease-out, transform 0.5s ease-out';
+                            flame.style.opacity = '0';
+                            flame.style.transform = 'translateY(-10px) scale(0.5)';
+                        });
+                        
+                        wishText.style.opacity = '1';
+                        effectsOverlay.classList.remove('hidden');
+                        setTimeout(() => effectsOverlay.classList.remove('opacity-0'), 10);
+                        const fireworks = new Fireworks.default(fireworksContainer);
+                        fireworks.start();
+                        const duration = 6 * 1000, end = Date.now() + duration;
+                        (function frame() {
+                            confetti({ particleCount: 2, angle: 60, spread: 55, origin: { x: 0 } });
+                            confetti({ particleCount: 2, angle: 120, spread: 55, origin: { x: 1 } });
+                            if (Date.now() < end) requestAnimationFrame(frame);
+                        }());
+                        setTimeout(() => { fireworks.stop(); effectsOverlay.classList.add('opacity-0'); setTimeout(() => effectsOverlay.classList.add('hidden'), 1000); }, 6000);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            cakeObserver.observe(cakeSection);
+
+            // --- New Animations ---
+
+            // 1. Drawing Heart
+            const soulmateSection = document.getElementById('soulmate-section');
+            const heartPath = soulmateSection.querySelector('.drawing-heart-path');
+            const heartSVG = soulmateSection.querySelector('.drawing-heart-svg');
+            const heartPathLength = heartPath.getTotalLength();
+            heartPath.style.strokeDasharray = heartPathLength;
+            heartPath.style.strokeDashoffset = heartPathLength;
+
+            const heartObserver = new IntersectionObserver((entries, observer) => {
+                if (entries[0].isIntersecting) {
+                    heartSVG.style.opacity = '1';
+                    anime({
+                        targets: heartPath,
+                        strokeDashoffset: [anime.setDashoffset, 0],
+                        easing: 'easeInOutSine',
+                        duration: 2000,
+                        direction: 'alternate',
+                        loop: true
+                    });
+                    observer.unobserve(soulmateSection);
+                }
+            }, { threshold: 0.5 });
+            heartObserver.observe(soulmateSection);
+
+            // 2. Timeline Star
+            const timelineSection = document.getElementById('timeline-section');
+            const timelineStar = document.getElementById('timeline-star');
+            const timelineLine = timelineSection.querySelector('.timeline-line');
+
+            const starObserver = new IntersectionObserver((entries, observer) => {
+                if (entries[0].isIntersecting) {
+                    timelineStar.style.opacity = '1';
+                    anime({
+                        targets: timelineStar,
+                        translateY: timelineLine.offsetHeight - 30,
+                        easing: 'easeInOutSine',
+                        duration: 4000,
+                        loop: true,
+                        direction: 'alternate'
+                    });
+                    observer.unobserve(timelineSection);
+                }
+            }, { threshold: 0.2 });
+            starObserver.observe(timelineSection);
+
+            // 3. Holding Hands
+            const footer = document.querySelector('footer');
+            const leftHand = document.getElementById('left-hand');
+            const rightHand = document.getElementById('right-hand');
+
+            const handsObserver = new IntersectionObserver((entries, observer) => {
+                if(entries[0].isIntersecting) {
+                    anime.timeline({
+                        easing: 'easeInOutSine',
+                        loop: true,
+                        direction: 'alternate',
+                        duration: 2000
+                    })
+                    .add({
+                        targets: leftHand,
+                        translateX: 30,
+                    })
+                    .add({
+                        targets: rightHand,
+                        translateX: -30,
+                    }, '-=2000');
+                    observer.unobserve(footer);
+                }
+            }, { threshold: 0.8 });
+            handsObserver.observe(footer);
+
+
+            const timelineItems = timelineSection.querySelectorAll('.timeline-item');
+            const timelineObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        timelineSection.classList.add('visible');
+                        timelineItems.forEach((item, index) => {
+                            item.style.transitionDelay = `${index * 0.2}s`;
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.2 });
+            timelineObserver.observe(timelineSection);
+
+            const sectionsWith3D = document.querySelectorAll('.parallax-container');
+            function handle3DScroll() {
+                const windowHeight = window.innerHeight;
+                const rotationFactor = isMobile ? -20 : -40;
+                sectionsWith3D.forEach(section => {
+                    const card = section.querySelector('.card, .card-with-border, h3');
+                    if (!card) return;
+                    const rect = card.getBoundingClientRect();
+                    const cardTop = rect.top;
+                    const cardHeight = rect.height;
+                    const scrollPercent = (cardTop + cardHeight / 2) / windowHeight;
+                    const rotation = (scrollPercent - 0.5) * rotationFactor; 
+                    const scale = 1 - Math.abs(scrollPercent - 0.5) * 0.1;
+                    card.style.transform = `rotateX(${rotation}deg) scale(${scale})`;
+                    card.style.transition = 'transform 0.2s ease-out';
+                });
+            }
+            window.addEventListener('scroll', handle3DScroll, { passive: true });
+            handle3DScroll();
+
+            // Writing Animation Logic
+            const animateWriting = (element) => {
+                const text = element.getAttribute('data-text');
+                let i = 0;
+                element.innerHTML = '';
+                const interval = setInterval(() => {
+                    if (i < text.length) {
+                        element.innerHTML += text.charAt(i);
+                        i++;
+                    } else {
+                        clearInterval(interval);
+                    }
+                }, 40);
+            };
+
+            const writingObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateWriting(entry.target);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.6 });
+
+            document.querySelectorAll('.romantic-text').forEach(p => {
+                writingObserver.observe(p);
+            });
+
+
+            const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+            if (!isTouchDevice) {
+                document.body.style.cursor = 'none';
+                const canvas = document.getElementById('cursor-trail-canvas');
+                const ctx = canvas.getContext('2d');
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                let particles = [];
+                const mouse = { x: null, y: null };
+
+                window.addEventListener('mousemove', (event) => {
+                    mouse.x = event.x;
+                    mouse.y = event.y;
+                    for (let i = 0; i < 2; i++) {
+                        particles.push(new Particle());
+                    }
+                });
+
+                class Particle {
+                    constructor() {
+                        this.x = mouse.x;
+                        this.y = mouse.y;
+                        this.size = Math.random() * 4 + 1;
+                        this.speedX = Math.random() * 3 - 1.5;
+                        this.speedY = Math.random() * 3 - 1.5;
+                        this.color = `hsl(${Math.random() * 60 + 300}, 100%, 80%)`;
+                        this.opacity = 1;
+                    }
+                    update() {
+                        this.x += this.speedX;
+                        this.y += this.speedY;
+                        if (this.size > 0.2) this.size -= 0.1;
+                        this.opacity -= 0.02;
+                    }
+                    draw() {
+                        ctx.fillStyle = this.color;
+                        ctx.globalAlpha = this.opacity;
+                        ctx.beginPath();
+                        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+
+                function handleParticles() {
+                    for (let i = 0; i < particles.length; i++) {
+                        particles[i].update();
+                        particles[i].draw();
+                        if (particles[i].size <= 0.3 || particles[i].opacity <= 0) {
+                            particles.splice(i, 1);
+                            i--;
+                        }
+                    }
+                }
+
+                function animateParticles() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    handleParticles();
+                    requestAnimationFrame(animateParticles);
+                }
+                animateParticles();
+
+                window.addEventListener('resize', () => {
+                    canvas.width = window.innerWidth;
+                    canvas.height = window.innerHeight;
+                });
+            }
+
+            // --- New Image Animation Setup ---
+            function setupImageAnimations() {
+                const imageFrames = document.querySelectorAll('.image-frame');
+                const imageObserver = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const frame = entry.target;
+                            if (frame.classList.contains('is-animated')) return;
+                            frame.classList.add('is-animated');
+
+                            const img = frame.querySelector('img');
+                            const overlay = frame.querySelector('.decorative-overlay');
+                            const path = frame.querySelector('.frame-path');
+                            const sparkles = frame.querySelectorAll('.emoji-sparkle');
+
+                            if (!img || !path || !sparkles) return;
+
+                            overlay.style.opacity = 1;
+                            const pathLength = path.getTotalLength();
+                            path.style.strokeDasharray = pathLength;
+                            path.style.strokeDashoffset = pathLength;
+
+                            const tl = anime.timeline({ easing: 'easeOutExpo' });
+
+                            tl.add({
+                                targets: img,
+                                opacity: [0, 1],
+                                scale: [0.8, 1],
+                                duration: 1200,
+                                easing: 'easeOutElastic(1, .8)'
+                            })
+                            .add({
+                                targets: path,
+                                strokeDashoffset: [anime.setDashoffset, 0],
+                                duration: 2000,
+                                easing: 'easeInOutSine'
+                            }, '-=800')
+                            .add({
+                                targets: sparkles,
+                                opacity: [0, 1],
+                                scale: [0, 1],
+                                translateY: [10, 0],
+                                rotate: ['15deg', '0deg'],
+                                duration: 800,
+                                delay: anime.stagger(150),
+                                easing: 'easeOutBack',
+                                complete: function(anim) {
+                                    anim.animatables.forEach((a) => {
+                                        a.target.classList.add('animated');
+                                        // Stagger the CSS animation delay
+                                        a.target.style.animationDelay = `${anime.random(0, 500)}ms`;
+                                    });
+                                }
+                            }, '-=1000');
+
+                            observer.unobserve(frame);
+                        }
+                    });
+                }, { threshold: 0.4 });
+
+                imageFrames.forEach(frame => {
+                    const img = frame.querySelector('img');
+                    const overlay = frame.querySelector('.decorative-overlay');
+                    if (img) img.style.opacity = 0;
+                    if (overlay) overlay.style.opacity = 0;
+                    imageObserver.observe(frame);
+                });
+            }
+            setupImageAnimations();
+        });
+    </script>
+</body>
+</html>
